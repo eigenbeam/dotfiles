@@ -39,7 +39,7 @@ All packages stow to `$HOME`.
 | Package    | What it sets up                                                       |
 |------------|-----------------------------------------------------------------------|
 | `ai`       | `~/.claude/CLAUDE.md` — global Claude Code instructions               |
-| `bash`     | `.bashrc`, `.bash_profile`, `.profile` (shared with zsh), `.shell-common`, `~/.local/bin/tmux-sessionizer` |
+| `bash`     | `.bashrc`, `.bash_profile`, `.profile` (shared with zsh), `.shell-common`, `~/.local/bin/tmux-sessionizer`, `~/.local/bin/edl` (Earthdata Login tokens) |
 | `zsh`      | `.zshrc`, `.zprofile`, `.zshenv`                                      |
 | `git`      | `~/.config/git/config`, `ignore` (XDG layout)                         |
 | `nvim`     | Neovim 0.12, `vim.pack`, `lua/kwb/` modules, LSP/DAP, Claude Code (see its README) |

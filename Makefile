@@ -85,7 +85,7 @@ brewfile:
 	brew bundle dump --force --file=homebrew/Brewfile
 
 lint:
-	cd bash && shellcheck -x -e SC1091 dot-bashrc dot-bash_profile dot-profile dot-shell-common
+	cd bash && shellcheck -x -e SC1091 dot-bashrc dot-bash_profile dot-profile dot-shell-common dot-local/bin/*
 	stylua --check nvim/.config/nvim
 	nvim --headless --clean -l nvim/.config/nvim/lint.lua
 	emacs -Q --batch --eval '(dolist (f (append (file-expand-wildcards "emacs/dot-emacs.d/*.el") (file-expand-wildcards "emacs/dot-emacs.d/lisp/*.el"))) (with-temp-buffer (insert-file-contents f) (emacs-lisp-mode) (condition-case err (check-parens) (error (message "%s: %s" f err) (kill-emacs 1)))))'
@@ -201,6 +201,7 @@ doctor:
 	link_ok "$(HOME)/.config/yazi/yazi.toml"      && ok "yazi/yazi.toml"       || nok "yazi/yazi.toml"; \
 	link_ok "$(HOME)/.claude/CLAUDE.md"            && ok "claude/CLAUDE.md"     || nok "claude/CLAUDE.md"; \
 	link_ok "$(HOME)/.local/bin/tmux-sessionizer" && ok "tmux-sessionizer"     || nok "tmux-sessionizer"; \
+	link_ok "$(HOME)/.local/bin/edl"              && ok "edl"                  || nok "edl"; \
 	if [ "$$(uname)" = "Darwin" ]; then \
 		link_ok "$(HOME)/Library/LaunchAgents/com.local.KeyRemapping.plist" \
 			&& ok "keyboard remap plist" || nok "keyboard remap plist"; \

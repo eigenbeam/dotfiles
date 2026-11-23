@@ -1,0 +1,173 @@
+#!/bin/bash
+#
+# Perform basic Earthdata Login (EDL) user token operations.
+#
+# Credentials come from the Bitwarden login item 'edl-<environment>' when the
+# vault is unlocked, otherwise from interactive prompts. They are passed to
+# curl on stdin, so they never appear in the process list or on disk.
+
+set -uo pipefail
+
+help()
+{
+  cat <<'EOF'
+Perform basic Earthdata Login user token operations
+
+Syntax: edl [-h] [-e environment] [-u user] [-t token] operation
+options:
+  -h Print this help
+  -e environment
+     EDL Environment; one of: 'uat' or 'prod' (default: 'uat').
+  -u user
+     EDL Userid. Skips Bitwarden and prompts for the password.
+  -t token
+     EDL token to delete; only used with 'delete' operation.
+  operation
+     Operation to perform. One of:
+       token  Print a valid token (existing, or new if none); for scripts:
+                TOKEN=$(edl -e prod token)
+       create Create a new EDL user token
+       read   Read all EDL user tokens
+       delete Delete an EDL user token. Requires token (-t option)
+
+Credentials:
+  Read from the Bitwarden login item named 'edl-<environment>'
+  (e.g. 'edl-uat', 'edl-prod'). Unlock the vault first with:
+    export BW_SESSION=$(bw unlock --raw)
+  If Bitwarden is unavailable or locked, you are prompted instead.
+EOF
+}
+
+die() { echo "Error: $*" >&2; exit 1; }
+
+environment=uat
+userid=
+password=
+token=
+
+while getopts "e:u:t:h" option; do
+  case $option in
+    e) environment=$OPTARG ;;
+    u) userid=$OPTARG ;;
+    t) token=$OPTARG ;;
+    h) help; exit ;;
+    \?) exit 1 ;;   # getopts has already printed the error
+  esac
+done
+shift $((OPTIND-1))
+operation=${1:-}
+
+case "$operation" in
+  token|create|read|delete) ;;
+  *) die "Invalid operation: '$operation' (see -h)" ;;
+esac
+
+case "$environment" in
+  uat)  base_url="https://uat.urs.earthdata.nasa.gov" ;;
+  prod) base_url="https://urs.earthdata.nasa.gov" ;;
+  *)    die "Invalid environment: '$environment' (must be 'uat' or 'prod')" ;;
+esac
+
+if [ "$operation" = "delete" ] && [ -z "$token" ]; then
+  die "token is required for delete (-t option)"
+fi
+
+JQ=$(command -v jq || true)
+if [ "$operation" = "token" ] && [ -z "$JQ" ]; then
+  die "jq is required for the 'token' operation"
+fi
+
+# Status messages go to stderr so that stdout carries only the result.
+echo "Performing operation: $operation (environment: $environment)" >&2
+
+# Set userid/password from Bitwarden. Returns nonzero if that isn't possible,
+# so the caller can fall back to prompting.
+bitwarden_credentials()
+{
+  local item_name="edl-$environment" item
+
+  command -v bw >/dev/null || return 1
+  if [ -z "${BW_SESSION:-}" ]; then
+    echo "BW_SESSION is not set; prompting instead." >&2
+    echo "  (To use Bitwarden: export BW_SESSION=\$(bw unlock --raw))" >&2
+    return 1
+  fi
+  if [ -z "$JQ" ]; then
+    echo "Note: jq is required to read credentials from Bitwarden." >&2
+    return 1
+  fi
+
+  # bw prints its own error (e.g. "Vault is locked.") to stderr on failure.
+  if ! item=$(bw get item --nointeraction "$item_name"); then
+    echo "Could not read Bitwarden item '$item_name'; prompting instead." >&2
+    echo "  (To use Bitwarden: export BW_SESSION=\$(bw unlock --raw))" >&2
+    return 1
+  fi
+
+  userid=$(printf '%s' "$item" | "$JQ" -r '.login.username // empty')
+  password=$(printf '%s' "$item" | "$JQ" -r '.login.password // empty')
+  if [ -z "$userid" ] || [ -z "$password" ]; then
+    echo "Bitwarden item '$item_name' is missing a username or password; prompting instead." >&2
+    return 1
+  fi
+  echo "Using Bitwarden item '$item_name' (user: $userid)" >&2
+}
+
+# Prompt on the terminal itself rather than stdin, so prompting works inside
+# $(...) and loops, and fails fast with no terminal (e.g. cron) instead of
+# sending empty credentials to EDL.
+prompt_credentials()
+{
+  if ! { : </dev/tty; } 2>/dev/null; then
+    die "No terminal to prompt for credentials; unlock Bitwarden first."
+  fi
+  if [ -z "$userid" ]; then
+    IFS= read -rp "EDL Username ($environment): " userid </dev/tty
+  fi
+  IFS= read -rsp "EDL Password for '$userid' ($environment): " password </dev/tty
+  echo >&2
+  if [ -z "$userid" ] || [ -z "$password" ]; then
+    die "Username and password are required."
+  fi
+}
+
+# -u means "I'm supplying credentials myself": skip Bitwarden.
+if [ -n "$userid" ] || ! bitwarden_credentials; then
+  prompt_credentials
+fi
+
+# Run curl with the credentials supplied as a config file on stdin. printf is
+# a shell builtin, so the password never appears in any process's argv.
+# Backslashes and double quotes are escaped for curl's config-file syntax.
+edl_curl()
+{
+  local u p
+  u=${userid//\\/\\\\};   u=${u//\"/\\\"}
+  p=${password//\\/\\\\}; p=${p//\"/\\\"}
+  printf 'user = "%s:%s"\n' "$u" "$p" | curl -sS --fail-with-body -K - "$@"
+}
+
+# Pretty-print JSON when jq is available.
+fmt()
+{
+  if [ -n "$JQ" ]; then "$JQ" .; else cat; fi
+}
+
+case "$operation" in
+  token)
+    if ! response=$(edl_curl -X POST "$base_url/api/users/find_or_create_token"); then
+      [ -n "$response" ] && echo "$response" >&2
+      exit 1
+    fi
+    printf '%s' "$response" | "$JQ" -r '.access_token // error("no access_token in response")'
+    ;;
+  create)
+    edl_curl -X POST "$base_url/api/users/token" | fmt
+    ;;
+  read)
+    edl_curl "$base_url/api/users/tokens" | fmt
+    ;;
+  delete)
+    edl_curl -X POST "$base_url/api/users/revoke_token?token=$token" | fmt
+    ;;
+esac
