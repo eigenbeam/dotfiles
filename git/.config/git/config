@@ -1,5 +1,6 @@
 [user]
 	name = Kevin W. Beam
+	signingkey = ~/.ssh/id_ed25519.pub
 	# email set per-machine in ~/.gitconfig-local
 [color]
 	ui = auto
@@ -75,3 +76,7 @@
 # Directory-based overrides (uncomment and adjust for per-repo-directory config)
 # [includeIf "gitdir:~/work/"]
 #	path = ~/.gitconfig-work
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
