@@ -2,6 +2,13 @@
 
 ## Planned
 
+- [ ] **Key-frequency measurement, ends ≈2027-01-02** — Temporary loggers
+  for `docs/keyboard-analysis.md`: `keyfreq` in `emacs/dot-emacs.d/lisp/packages.el`
+  (data in `~/.emacs.d/var/keyfreq.el`) and `nvim/.config/nvim/lua/kwb/keylog.lua`
+  (data in `~/.local/state/nvim/keylog.json`). At the end, turn the counts into
+  `docs/keyboard-analysis/measured.toml`, re-run `score.py`, update the doc's
+  verdict, then remove both loggers (and `keylog`'s require in `init.lua`).
+
 - [ ] **Neovim auto-cd on BufEnter** — The `auto-root` augroup in `lua/kwb/basics.lua`
   changes cwd whenever a buffer from a different project is entered, which
   confuses Telescope and `:terminal` when editing across projects. Either switch

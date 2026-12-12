@@ -45,3 +45,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 require("kwb.theme")
 require("kwb.packages")
 require("kwb.dev")
+
+-- Temporary key-frequency counter for docs/keyboard-analysis.md; remove when
+-- the measurement window in TODO.md closes.
+require("kwb.keylog").setup()

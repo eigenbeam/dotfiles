@@ -66,6 +66,15 @@
          ("<tab>" . dired-subtree-toggle)
          ("<backtab>" . dired-subtree-remove)))
 
+;; https://github.com/dacap/keyfreq
+;; Temporary: counts commands and the keys that ran them for
+;; docs/keyboard-analysis.md. no-littering keeps the data in var/keyfreq.el.
+;; M-x keyfreq-show to view. Remove when the window in TODO.md closes.
+(use-package keyfreq
+  :config
+  (keyfreq-mode 1)
+  (keyfreq-autosave-mode 1))
+
 ;; Built in since Emacs 30.
 (use-package which-key
   :ensure nil
