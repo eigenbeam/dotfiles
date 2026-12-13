@@ -1,0 +1,938 @@
+# Key-event estimates for docs/keyboard-analysis.md, read by score.py.
+#
+# Everything here is an ESTIMATE (Dec 2026). No usage had been logged yet; the
+# loggers in TODO.md will produce measured.toml with the same schema.
+#
+# Events
+#   keys   space-separated chords. Prefixes: C- Ctrl, S- Shift, A- terminal
+#          Alt (Option on macOS), G- Gui (Cmd / Super), M- Emacs Meta (Gui on
+#          macOS because ns-command-modifier = meta, Alt on Linux).
+#          Bases: one character (shifted symbols and capitals imply Shift
+#          unless the keyboard puts them on a layer) or <Esc> <CR> <BS> <Tab>
+#          <Space> <Up>.
+#   keys_mac / keys_linux  replace `keys` on that OS.
+#   rate   presses per active hour of a work session in that stack.
+#   stack  nvim | emacs | all. "nvim" = Ghostty + tmux + nvim + zsh + Claude
+#          Code in a tmux pane. "emacs" = GUI Emacs with vterm and
+#          claude-code-ide. "all" = editing keys common to both.
+#   conflict  the natural key is taken by another layer, and `keys` is the
+#          workaround actually typed.
+#
+# Keyboards
+#   Each key instance: name, pos (physical id, used for cross-OS
+#   comparison), hand L/R, finger, cost (1.0 = index/middle home-row tap),
+#   optional dual (tap-hold key), hrm (home-row mod), layer (needs that
+#   layer key held). Letters, digits and unshifted punctuation without an
+#   explicit instance use the script's QWERTY table with the keyboard's
+#   `geometry` (row-stagger laptop vs column-stagger split).
+
+[[events]]
+stack = "nvim"
+desc = "line down/up (j/k)"
+keys = "j"
+rate = 150
+
+[[events]]
+stack = "nvim"
+desc = "char left/right (h/l)"
+keys = "l"
+rate = 50
+
+[[events]]
+stack = "nvim"
+desc = "word motion (w/b/e)"
+keys = "w"
+rate = 50
+
+[[events]]
+stack = "nvim"
+desc = "line end ($)"
+keys = "$"
+rate = 10
+
+[[events]]
+stack = "nvim"
+desc = "insert at line start/end (I/A)"
+keys = "A"
+rate = 15
+
+[[events]]
+stack = "nvim"
+desc = "find char (f/t)"
+keys = "f"
+rate = 20
+
+[[events]]
+stack = "nvim"
+desc = "half-page scroll (C-d/C-u)"
+keys = "C-d"
+rate = 25
+
+[[events]]
+stack = "nvim"
+desc = "top/bottom (gg/G)"
+keys = "G"
+rate = 8
+
+[[events]]
+stack = "nvim"
+desc = "search (/)"
+keys = "/"
+rate = 12
+
+[[events]]
+stack = "nvim"
+desc = "next match (n/N)"
+keys = "n"
+rate = 20
+
+[[events]]
+stack = "nvim"
+desc = "enter insert (i/a/o)"
+keys = "i"
+rate = 70
+
+[[events]]
+stack = "nvim"
+desc = "leave insert / cancel / clear hl (Esc)"
+keys = "<Esc>"
+rate = 95
+
+[[events]]
+stack = "nvim"
+desc = "delete line (dd)"
+keys = "d d"
+rate = 20
+
+[[events]]
+stack = "nvim"
+desc = "change inner word (ciw)"
+keys = "c i w"
+rate = 20
+
+[[events]]
+stack = "nvim"
+desc = "undo (u)"
+keys = "u"
+rate = 15
+
+[[events]]
+stack = "nvim"
+desc = "redo (C-r)"
+keys = "C-r"
+rate = 3
+
+[[events]]
+stack = "nvim"
+desc = "yank line (yy)"
+keys = "y y"
+rate = 8
+
+[[events]]
+stack = "nvim"
+desc = "put (p)"
+keys = "p"
+rate = 12
+
+[[events]]
+stack = "nvim"
+desc = "visual (v/V)"
+keys = "V"
+rate = 15
+
+[[events]]
+stack = "nvim"
+desc = "repeat (.)"
+keys = "."
+rate = 10
+
+[[events]]
+stack = "nvim"
+desc = "save (<leader>w)"
+keys = "<Space> w"
+rate = 10
+
+[[events]]
+stack = "nvim"
+desc = "find file (<leader>sf)"
+keys = "<Space> s f"
+rate = 8
+
+[[events]]
+stack = "nvim"
+desc = "live grep (<leader>sg)"
+keys = "<Space> s g"
+rate = 4
+
+[[events]]
+stack = "nvim"
+desc = "buffers (<leader>sb)"
+keys = "<Space> s b"
+rate = 4
+
+[[events]]
+stack = "nvim"
+desc = "prev/next buffer (S-h/S-l)"
+keys = "L"
+rate = 8
+
+[[events]]
+stack = "nvim"
+desc = "go to definition (gd)"
+keys = "g d"
+rate = 6
+
+[[events]]
+stack = "nvim"
+desc = "jump back (C-o)"
+keys = "C-o"
+rate = 8
+
+[[events]]
+stack = "nvim"
+desc = "code action / rename (<leader>ca)"
+keys = "<Space> c a"
+rate = 3
+
+[[events]]
+stack = "nvim"
+desc = "completion next (C-n)"
+keys = "C-n"
+rate = 25
+
+[[events]]
+stack = "nvim"
+desc = "completion accept (C-y)"
+keys = "C-y"
+rate = 15
+
+[[events]]
+stack = "nvim"
+desc = "ex command (:)"
+keys = ": <CR>"
+rate = 6
+
+[[events]]
+stack = "nvim"
+desc = "pane move across nvim/tmux (C-h/C-l)"
+keys = "C-l"
+rate = 10
+
+[[events]]
+stack = "nvim"
+desc = "pane move across nvim/tmux (C-j/C-k)"
+keys = "C-j"
+rate = 10
+
+[[events]]
+stack = "nvim"
+desc = "next hunk (]h)"
+keys = "] h"
+rate = 3
+
+[[events]]
+stack = "nvim"
+desc = "Claude send/toggle (<leader>a*)"
+keys = "<Space> a c"
+rate = 4
+
+[[events]]
+stack = "nvim"
+desc = "tmux next window (C-a n)"
+keys = "C-a n"
+rate = 6
+
+[[events]]
+stack = "nvim"
+desc = "tmux select window (C-a 2)"
+keys = "C-a 2"
+rate = 4
+
+[[events]]
+stack = "nvim"
+desc = "tmux sessionizer / zoom (C-a f)"
+keys = "C-a f"
+rate = 4
+
+[[events]]
+stack = "nvim"
+desc = "tmux resize (M-h/l)"
+keys = "A-l"
+rate = 2
+
+[[events]]
+stack = "nvim"
+desc = "shell history search (C-r)"
+keys = "C-r"
+rate = 8
+
+[[events]]
+stack = "nvim"
+desc = "shell line start: tmux owns C-a (C-a C-a)"
+keys = "C-a C-a"
+rate = 5
+conflict = true
+
+[[events]]
+stack = "nvim"
+desc = "shell line end (C-e)"
+keys = "C-e"
+rate = 5
+
+[[events]]
+stack = "nvim"
+desc = "shell kill word (C-w)"
+keys = "C-w"
+rate = 8
+
+[[events]]
+stack = "nvim"
+desc = "shell kill to eol: smart-splits owns C-k (C-e C-u)"
+keys = "C-e C-u"
+rate = 2
+conflict = true
+
+[[events]]
+stack = "nvim"
+desc = "shell clear: smart-splits owns C-l (type clear)"
+keys = "c l e a r <CR>"
+rate = 4
+conflict = true
+
+[[events]]
+stack = "nvim"
+desc = "interrupt (C-c)"
+keys = "C-c"
+rate = 7
+
+[[events]]
+stack = "nvim"
+desc = "shell/Claude history (Up)"
+keys = "<Up>"
+rate = 18
+
+[[events]]
+stack = "nvim"
+desc = "fzf file picker (C-t)"
+keys = "C-t"
+rate = 2
+
+[[events]]
+stack = "nvim"
+desc = "accept autosuggest word (M-f)"
+keys = "A-f"
+rate = 3
+
+[[events]]
+stack = "nvim"
+desc = "Claude interrupt (Esc)"
+keys = "<Esc>"
+rate = 5
+
+[[events]]
+stack = "nvim"
+desc = "Claude permission mode (S-Tab)"
+keys = "S-<Tab>"
+rate = 3
+
+[[events]]
+stack = "nvim"
+desc = "Claude newline: smart-splits owns C-j (S-Enter)"
+keys = "S-<CR>"
+rate = 8
+
+[[events]]
+stack = "nvim"
+desc = "terminal paste (Cmd-V / C-S-v)"
+keys_mac = "G-v"
+keys_linux = "C-S-v"
+rate = 8
+
+[[events]]
+stack = "emacs"
+desc = "line down/up (C-n/C-p)"
+keys = "C-n"
+rate = 75
+
+[[events]]
+stack = "emacs"
+desc = "line up (C-p)"
+keys = "C-p"
+rate = 75
+
+[[events]]
+stack = "emacs"
+desc = "char forward (C-f)"
+keys = "C-f"
+rate = 25
+
+[[events]]
+stack = "emacs"
+desc = "char back (C-b)"
+keys = "C-b"
+rate = 25
+
+[[events]]
+stack = "emacs"
+desc = "word forward (M-f)"
+keys = "M-f"
+rate = 25
+
+[[events]]
+stack = "emacs"
+desc = "word back (M-b)"
+keys = "M-b"
+rate = 25
+
+[[events]]
+stack = "emacs"
+desc = "line start (C-a)"
+keys = "C-a"
+rate = 15
+
+[[events]]
+stack = "emacs"
+desc = "line end (C-e)"
+keys = "C-e"
+rate = 15
+
+[[events]]
+stack = "emacs"
+desc = "page down (C-v)"
+keys = "C-v"
+rate = 13
+
+[[events]]
+stack = "emacs"
+desc = "page up (M-v)"
+keys = "M-v"
+rate = 12
+
+[[events]]
+stack = "emacs"
+desc = "isearch + repeat (C-s)"
+keys = "C-s"
+rate = 32
+
+[[events]]
+stack = "emacs"
+desc = "quit (C-g)"
+keys = "C-g"
+rate = 15
+
+[[events]]
+stack = "emacs"
+desc = "kill word (M-d)"
+keys = "M-d"
+rate = 10
+
+[[events]]
+stack = "emacs"
+desc = "kill line (C-k)"
+keys = "C-k"
+rate = 15
+
+[[events]]
+stack = "emacs"
+desc = "backward kill word (M-BS)"
+keys = "M-<BS>"
+rate = 10
+
+[[events]]
+stack = "emacs"
+desc = "delete char (C-d)"
+keys = "C-d"
+rate = 5
+
+[[events]]
+stack = "emacs"
+desc = "undo (C-/)"
+keys = "C-/"
+rate = 15
+
+[[events]]
+stack = "emacs"
+desc = "set mark (C-SPC)"
+keys = "C-<Space>"
+rate = 15
+
+[[events]]
+stack = "emacs"
+desc = "kill region (C-w)"
+keys = "C-w"
+rate = 6
+
+[[events]]
+stack = "emacs"
+desc = "copy region (M-w)"
+keys = "M-w"
+rate = 6
+
+[[events]]
+stack = "emacs"
+desc = "yank (C-y), also system clipboard"
+keys = "C-y"
+rate = 18
+
+[[events]]
+stack = "emacs"
+desc = "recenter (C-l)"
+keys = "C-l"
+rate = 8
+
+[[events]]
+stack = "emacs"
+desc = "save (C-x C-s)"
+keys = "C-x C-s"
+rate = 10
+
+[[events]]
+stack = "emacs"
+desc = "switch buffer (C-x b)"
+keys = "C-x b"
+rate = 8
+
+[[events]]
+stack = "emacs"
+desc = "find file (C-x C-f)"
+keys = "C-x C-f"
+rate = 5
+
+[[events]]
+stack = "emacs"
+desc = "project find file (C-c p f)"
+keys = "C-c p f"
+rate = 3
+
+[[events]]
+stack = "emacs"
+desc = "ripgrep (M-s r)"
+keys = "M-s r"
+rate = 4
+
+[[events]]
+stack = "emacs"
+desc = "xref definition (M-.)"
+keys = "M-."
+rate = 6
+
+[[events]]
+stack = "emacs"
+desc = "xref back (M-,)"
+keys = "M-,"
+rate = 8
+
+[[events]]
+stack = "emacs"
+desc = "eglot code action (C-c l a)"
+keys = "C-c l a"
+rate = 3
+
+[[events]]
+stack = "emacs"
+desc = "corfu next (C-n)"
+keys = "C-n"
+rate = 25
+
+[[events]]
+stack = "emacs"
+desc = "corfu accept (TAB)"
+keys = "<Tab>"
+rate = 15
+
+[[events]]
+stack = "emacs"
+desc = "ace-window (M-o + home key)"
+keys = "M-o a"
+rate = 10
+
+[[events]]
+stack = "emacs"
+desc = "other window / layout (C-x o, C-x 1)"
+keys = "C-x o"
+rate = 10
+
+[[events]]
+stack = "emacs"
+desc = "M-x"
+keys = "M-x"
+rate = 6
+
+[[events]]
+stack = "emacs"
+desc = "open line below/above (M-n/M-p)"
+keys = "M-n"
+rate = 8
+
+[[events]]
+stack = "emacs"
+desc = "magit status (C-c g)"
+keys = "C-c g"
+rate = 2
+
+[[events]]
+stack = "emacs"
+desc = "magit commit finish (C-c C-c)"
+keys = "C-c C-c"
+rate = 2
+
+[[events]]
+stack = "emacs"
+desc = "Claude menu (C-c C-')"
+keys = "C-c C-'"
+rate = 4
+
+[[events]]
+stack = "emacs"
+desc = "vterm (C-c t)"
+keys = "C-c t"
+rate = 3
+
+[[events]]
+stack = "emacs"
+desc = "shell history search (C-r)"
+keys = "C-r"
+rate = 8
+
+[[events]]
+stack = "emacs"
+desc = "shell line start (C-a)"
+keys = "C-a"
+rate = 5
+
+[[events]]
+stack = "emacs"
+desc = "shell line end (C-e)"
+keys = "C-e"
+rate = 5
+
+[[events]]
+stack = "emacs"
+desc = "shell kill word (C-w)"
+keys = "C-w"
+rate = 8
+
+[[events]]
+stack = "emacs"
+desc = "shell kill to eol (C-k)"
+keys = "C-k"
+rate = 2
+
+[[events]]
+stack = "emacs"
+desc = "shell clear (C-l)"
+keys = "C-l"
+rate = 4
+
+[[events]]
+stack = "emacs"
+desc = "interrupt in vterm (C-c C-c)"
+keys = "C-c C-c"
+rate = 7
+
+[[events]]
+stack = "emacs"
+desc = "shell/Claude history (Up)"
+keys = "<Up>"
+rate = 18
+
+[[events]]
+stack = "emacs"
+desc = "Claude interrupt (Esc)"
+keys = "<Esc>"
+rate = 5
+
+[[events]]
+stack = "emacs"
+desc = "Claude permission mode (S-Tab)"
+keys = "S-<Tab>"
+rate = 3
+
+[[events]]
+stack = "emacs"
+desc = "Claude newline (S-Enter)"
+keys = "S-<CR>"
+rate = 8
+
+# Common editing keys: same in both stacks, so they only move the keyboard
+# comparison. score.py reports totals with and without them.
+
+[[events]]
+stack = "all"
+desc = "backspace"
+keys = "<BS>"
+rate = 150
+
+[[events]]
+stack = "all"
+desc = "enter"
+keys = "<CR>"
+rate = 60
+
+[[events]]
+stack = "all"
+desc = "tab / complete"
+keys = "<Tab>"
+rate = 25
+
+[[events]]
+stack = "all"
+desc = "capital, left-hand letter"
+keys = "T"
+rate = 30
+
+[[events]]
+stack = "all"
+desc = "capital, right-hand letter"
+keys = "I"
+rate = 30
+
+[[events]]
+stack = "all"
+desc = "( )"
+keys = "("
+rate = 40
+
+[[events]]
+stack = "all"
+desc = "{ }"
+keys = "{"
+rate = 20
+
+[[events]]
+stack = "all"
+desc = "[ ]"
+keys = "["
+rate = 16
+
+[[events]]
+stack = "all"
+desc = "digits"
+keys = "1"
+rate = 20
+
+[[events]]
+stack = "all"
+desc = "- and _"
+keys = "_"
+rate = 16
+
+[[events]]
+stack = "all"
+desc = "="
+keys = "="
+rate = 8
+
+[[events]]
+stack = "all"
+desc = "quotes"
+keys = "\""
+rate = 20
+
+[[events]]
+stack = "all"
+desc = "colon"
+keys = ":"
+rate = 6
+
+[[events]]
+stack = "all"
+desc = "@ (Claude file refs, decorators)"
+keys = "@"
+rate = 6
+
+[[events]]
+stack = "all"
+desc = "/ (paths, Claude commands)"
+keys = "/"
+rate = 10
+
+# --------------------------------------------------------------------------
+# Keyboards
+# --------------------------------------------------------------------------
+
+[keyboards.mac_current]
+label = "MacBook, current repo (right Option = Ctrl)"
+os = ["mac"]
+family = "laptop"
+geometry = "row"
+keys = [
+  { name = "Ctrl", pos = "corner_L", hand = "L", finger = "pinky", cost = 2.5 },
+  { name = "Ctrl", pos = "thumb_R2", hand = "R", finger = "thumb", cost = 1.8 },
+  { name = "Shift", pos = "shift_L", hand = "L", finger = "pinky", cost = 1.5 },
+  { name = "Shift", pos = "shift_R", hand = "R", finger = "pinky", cost = 1.5 },
+  { name = "Alt", pos = "thumb_L2", hand = "L", finger = "thumb", cost = 1.8 },
+  { name = "Gui", pos = "thumb_L1", hand = "L", finger = "thumb", cost = 1.1 },
+  { name = "Gui", pos = "thumb_R1", hand = "R", finger = "thumb", cost = 1.1 },
+  { name = "<Esc>", pos = "esc", hand = "L", finger = "pinky", cost = 2.5 },
+  { name = "<Tab>", pos = "tab", hand = "L", finger = "pinky", cost = 1.6 },
+  { name = "<CR>", pos = "enter", hand = "R", finger = "pinky", cost = 1.8 },
+  { name = "<BS>", pos = "bksp", hand = "R", finger = "pinky", cost = 2.4 },
+  { name = "<Space>", pos = "space", hand = "L", finger = "thumb", cost = 0.8 },
+  { name = "<Up>", pos = "arrows", hand = "R", finger = "middle", cost = 3.0 },
+]
+
+[keyboards.mac_remap]
+label = "MacBook + Caps tap Esc / hold Ctrl"
+os = ["mac"]
+family = "laptop"
+geometry = "row"
+keys = [
+  { name = "Ctrl", pos = "caps", hand = "L", finger = "pinky", cost = 1.4, dual = true },
+  { name = "<Esc>", pos = "caps", hand = "L", finger = "pinky", cost = 1.4, dual = true },
+  { name = "Ctrl", pos = "corner_L", hand = "L", finger = "pinky", cost = 2.5 },
+  { name = "Ctrl", pos = "thumb_R2", hand = "R", finger = "thumb", cost = 1.8 },
+  { name = "Shift", pos = "shift_L", hand = "L", finger = "pinky", cost = 1.5 },
+  { name = "Shift", pos = "shift_R", hand = "R", finger = "pinky", cost = 1.5 },
+  { name = "Alt", pos = "thumb_L2", hand = "L", finger = "thumb", cost = 1.8 },
+  { name = "Gui", pos = "thumb_L1", hand = "L", finger = "thumb", cost = 1.1 },
+  { name = "Gui", pos = "thumb_R1", hand = "R", finger = "thumb", cost = 1.1 },
+  { name = "<Tab>", pos = "tab", hand = "L", finger = "pinky", cost = 1.6 },
+  { name = "<CR>", pos = "enter", hand = "R", finger = "pinky", cost = 1.8 },
+  { name = "<BS>", pos = "bksp", hand = "R", finger = "pinky", cost = 2.4 },
+  { name = "<Space>", pos = "space", hand = "L", finger = "thumb", cost = 0.8 },
+  { name = "<Up>", pos = "arrows", hand = "R", finger = "middle", cost = 3.0 },
+]
+
+# PC laptop (ThinkPad-style: Fn or Ctrl in the corner, Super, Alt next to
+# Space). On a PC keyboard the key beside Space is Alt, so Emacs Meta on Linux
+# lands where Cmd sits on a Mac.
+[keyboards.pc_current]
+label = "PC laptop, current repo (no remap on Linux)"
+os = ["linux"]
+family = "laptop"
+geometry = "row"
+keys = [
+  { name = "Ctrl", pos = "corner_L", hand = "L", finger = "pinky", cost = 2.4 },
+  { name = "Ctrl", pos = "corner_R", hand = "R", finger = "pinky", cost = 2.6 },
+  { name = "Shift", pos = "shift_L", hand = "L", finger = "pinky", cost = 1.5 },
+  { name = "Shift", pos = "shift_R", hand = "R", finger = "pinky", cost = 1.5 },
+  { name = "Alt", pos = "thumb_L1", hand = "L", finger = "thumb", cost = 1.2 },
+  { name = "Alt", pos = "thumb_R1", hand = "R", finger = "thumb", cost = 1.3 },
+  { name = "Gui", pos = "thumb_L2", hand = "L", finger = "thumb", cost = 1.9 },
+  { name = "<Esc>", pos = "esc", hand = "L", finger = "pinky", cost = 2.5 },
+  { name = "<Tab>", pos = "tab", hand = "L", finger = "pinky", cost = 1.6 },
+  { name = "<CR>", pos = "enter", hand = "R", finger = "pinky", cost = 1.8 },
+  { name = "<BS>", pos = "bksp", hand = "R", finger = "pinky", cost = 2.4 },
+  { name = "<Space>", pos = "space", hand = "L", finger = "thumb", cost = 0.8 },
+  { name = "<Up>", pos = "arrows", hand = "R", finger = "middle", cost = 3.0 },
+]
+
+# Same Caps tap-hold as mac_remap (keyd on Linux), plus right Alt -> Ctrl to mirror the
+# macOS right Option -> Ctrl remap. Left Alt stays Alt (Emacs Meta, tmux M-).
+[keyboards.pc_remap]
+label = "PC laptop + Caps Esc/Ctrl, right Alt = Ctrl"
+os = ["linux"]
+family = "laptop"
+geometry = "row"
+keys = [
+  { name = "Ctrl", pos = "caps", hand = "L", finger = "pinky", cost = 1.4, dual = true },
+  { name = "<Esc>", pos = "caps", hand = "L", finger = "pinky", cost = 1.4, dual = true },
+  { name = "Ctrl", pos = "corner_L", hand = "L", finger = "pinky", cost = 2.4 },
+  { name = "Ctrl", pos = "thumb_R1", hand = "R", finger = "thumb", cost = 1.3 },
+  { name = "Shift", pos = "shift_L", hand = "L", finger = "pinky", cost = 1.5 },
+  { name = "Shift", pos = "shift_R", hand = "R", finger = "pinky", cost = 1.5 },
+  { name = "Alt", pos = "thumb_L1", hand = "L", finger = "thumb", cost = 1.2 },
+  { name = "Gui", pos = "thumb_L2", hand = "L", finger = "thumb", cost = 1.9 },
+  { name = "<Tab>", pos = "tab", hand = "L", finger = "pinky", cost = 1.6 },
+  { name = "<CR>", pos = "enter", hand = "R", finger = "pinky", cost = 1.8 },
+  { name = "<BS>", pos = "bksp", hand = "R", finger = "pinky", cost = 2.4 },
+  { name = "<Space>", pos = "space", hand = "L", finger = "thumb", cost = 0.8 },
+  { name = "<Up>", pos = "arrows", hand = "R", finger = "middle", cost = 3.0 },
+]
+
+# Voyager option A: modifiers on the outer column and dual-role thumbs.
+# 2 thumb keys per hand: L1 Space, L2 Tab/Gui, R1 Enter/Sym layer, R2 BS/Alt.
+[keyboards.voyager_thumb]
+label = "Voyager A: Esc/Ctrl outer column, dual-role thumbs"
+os = ["mac", "linux"]
+family = "split"
+geometry = "column"
+keys = [
+  { name = "Ctrl", pos = "outer_home_L", hand = "L", finger = "pinky", cost = 1.4, dual = true },
+  { name = "<Esc>", pos = "outer_home_L", hand = "L", finger = "pinky", cost = 1.4, dual = true },
+  { name = "Ctrl", pos = "outer_home_R", hand = "R", finger = "pinky", cost = 1.4, dual = true },
+  { name = "Shift", pos = "outer_bot_L", hand = "L", finger = "pinky", cost = 1.6 },
+  { name = "Shift", pos = "outer_bot_R", hand = "R", finger = "pinky", cost = 1.6 },
+  { name = "<Space>", pos = "thumb_L1", hand = "L", finger = "thumb", cost = 0.8 },
+  { name = "<Tab>", pos = "thumb_L2", hand = "L", finger = "thumb", cost = 1.0, dual = true },
+  { name = "Gui", pos = "thumb_L2", hand = "L", finger = "thumb", cost = 1.0, dual = true },
+  { name = "<CR>", pos = "thumb_R1", hand = "R", finger = "thumb", cost = 0.9, dual = true },
+  { name = "LAYER_sym", pos = "thumb_R1", hand = "R", finger = "thumb", cost = 0.9, dual = true },
+  { name = "<BS>", pos = "thumb_R2", hand = "R", finger = "thumb", cost = 1.0, dual = true },
+  { name = "Alt", pos = "thumb_R2", hand = "R", finger = "thumb", cost = 1.0, dual = true },
+  # Needed: Alt only on the BS thumb makes M-<BS> (Emacs Meta = Alt on Linux) untypable.
+  { name = "Alt", pos = "outer_top_L", hand = "L", finger = "pinky", cost = 1.8 },
+  { name = "<Up>", pos = "sym_k", hand = "L", finger = "middle", cost = 1.0, layer = "sym" },
+  { name = "(", pos = "sym_f", hand = "L", finger = "index", cost = 1.0, layer = "sym" },
+  { name = "{", pos = "sym_d", hand = "L", finger = "middle", cost = 1.0, layer = "sym" },
+  { name = "[", pos = "sym_s", hand = "L", finger = "ring", cost = 1.1, layer = "sym" },
+  { name = "_", pos = "sym_g", hand = "L", finger = "index", cost = 1.3, layer = "sym" },
+  { name = "-", pos = "sym_r", hand = "L", finger = "index", cost = 1.3, layer = "sym" },
+  { name = "=", pos = "sym_e", hand = "L", finger = "middle", cost = 1.3, layer = "sym" },
+]
+
+# Voyager option B: home-row mods (GACS: a/; Gui, s/l Alt, d/k Ctrl, f/j
+# Shift) with chordal hold, so a mod only works with a key on the other hand.
+# Esc plain on the outer home column. Thumbs: L1 Space, L2 Tab/Sym layer,
+# R1 Enter, R2 BS.
+[keyboards.voyager_hrm]
+label = "Voyager B: home-row mods, Esc outer column"
+os = ["mac", "linux"]
+family = "split"
+geometry = "column"
+keys = [
+  { name = "Gui", pos = "a", hand = "L", finger = "pinky", cost = 1.3, hrm = true },
+  { name = "Alt", pos = "s", hand = "L", finger = "ring", cost = 1.1, hrm = true },
+  { name = "Ctrl", pos = "d", hand = "L", finger = "middle", cost = 1.0, hrm = true },
+  { name = "Shift", pos = "f", hand = "L", finger = "index", cost = 1.0, hrm = true },
+  { name = "Shift", pos = "j", hand = "R", finger = "index", cost = 1.0, hrm = true },
+  { name = "Ctrl", pos = "k", hand = "R", finger = "middle", cost = 1.0, hrm = true },
+  { name = "Alt", pos = "l", hand = "R", finger = "ring", cost = 1.1, hrm = true },
+  { name = "Gui", pos = ";", hand = "R", finger = "pinky", cost = 1.3, hrm = true },
+  { name = "Shift", pos = "outer_bot_L", hand = "L", finger = "pinky", cost = 1.6 },
+  { name = "Shift", pos = "outer_bot_R", hand = "R", finger = "pinky", cost = 1.6 },
+  { name = "<Esc>", pos = "outer_home_L", hand = "L", finger = "pinky", cost = 1.4 },
+  { name = "<Space>", pos = "thumb_L1", hand = "L", finger = "thumb", cost = 0.8 },
+  { name = "<Tab>", pos = "thumb_L2", hand = "L", finger = "thumb", cost = 1.0, dual = true },
+  { name = "LAYER_sym", pos = "thumb_L2", hand = "L", finger = "thumb", cost = 1.0, dual = true },
+  { name = "<CR>", pos = "thumb_R1", hand = "R", finger = "thumb", cost = 0.9 },
+  { name = "<BS>", pos = "thumb_R2", hand = "R", finger = "thumb", cost = 0.8 },
+  { name = "<Up>", pos = "sym_k", hand = "R", finger = "middle", cost = 1.0, layer = "sym" },
+  { name = "(", pos = "sym_j", hand = "R", finger = "index", cost = 1.0, layer = "sym" },
+  { name = "{", pos = "sym_k", hand = "R", finger = "middle", cost = 1.0, layer = "sym" },
+  { name = "[", pos = "sym_l", hand = "R", finger = "ring", cost = 1.1, layer = "sym" },
+  { name = "_", pos = "sym_h", hand = "R", finger = "index", cost = 1.3, layer = "sym" },
+  { name = "-", pos = "sym_u", hand = "R", finger = "index", cost = 1.3, layer = "sym" },
+  { name = "=", pos = "sym_i", hand = "R", finger = "middle", cost = 1.3, layer = "sym" },
+]
+
+# Lily58 / Sofle / Glove80 class: 3 comfortable thumb keys per hand plus an
+# outer one, so Ctrl, Esc and Meta each get a plain (not tap-hold) thumb key.
+# L: Space, Ctrl, Esc, (outer) Alt. R: BS, Enter, Gui, (outer) Sym layer.
+[keyboards.lily58_class]
+label = "Lily58/Glove80 class: plain thumb Ctrl, Esc, Gui"
+os = ["mac", "linux"]
+family = "split"
+geometry = "column"
+keys = [
+  { name = "<Space>", pos = "thumb_L1", hand = "L", finger = "thumb", cost = 0.8 },
+  { name = "Ctrl", pos = "thumb_L2", hand = "L", finger = "thumb", cost = 0.9 },
+  { name = "<Esc>", pos = "thumb_L3", hand = "L", finger = "thumb", cost = 1.0 },
+  { name = "Alt", pos = "thumb_L4", hand = "L", finger = "thumb", cost = 1.4 },
+  { name = "<BS>", pos = "thumb_R1", hand = "R", finger = "thumb", cost = 0.8 },
+  { name = "<CR>", pos = "thumb_R2", hand = "R", finger = "thumb", cost = 0.9 },
+  { name = "Gui", pos = "thumb_R3", hand = "R", finger = "thumb", cost = 1.0 },
+  { name = "LAYER_sym", pos = "thumb_R4", hand = "R", finger = "thumb", cost = 1.4 },
+  { name = "Ctrl", pos = "outer_home_R", hand = "R", finger = "pinky", cost = 1.4 },
+  { name = "Shift", pos = "outer_bot_L", hand = "L", finger = "pinky", cost = 1.6 },
+  { name = "Shift", pos = "outer_bot_R", hand = "R", finger = "pinky", cost = 1.6 },
+  { name = "<Tab>", pos = "outer_top_L", hand = "L", finger = "pinky", cost = 1.6 },
+  { name = "<Up>", pos = "sym_k", hand = "L", finger = "middle", cost = 1.0, layer = "sym" },
+  { name = "(", pos = "sym_f", hand = "L", finger = "index", cost = 1.0, layer = "sym" },
+  { name = "{", pos = "sym_d", hand = "L", finger = "middle", cost = 1.0, layer = "sym" },
+  { name = "[", pos = "sym_s", hand = "L", finger = "ring", cost = 1.1, layer = "sym" },
+  { name = "_", pos = "sym_g", hand = "L", finger = "index", cost = 1.3, layer = "sym" },
+  { name = "-", pos = "sym_r", hand = "L", finger = "index", cost = 1.3, layer = "sym" },
+  { name = "=", pos = "sym_e", hand = "L", finger = "middle", cost = 1.3, layer = "sym" },
+]

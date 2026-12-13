@@ -10,7 +10,7 @@ Make targets are documented in `README.md`. `make doctor` verifies a machine's s
 
 ## Architecture
 
-**Stow package convention:** Every top-level directory except `homebrew`, `linux`, and `reference-cards` is a stow package (ai, bash, zsh, git, nvim, emacs, ghostty, keyboard, tmux, starship, lazygit, yazi, ssh). Files mirror their target path under `$HOME`. For example, `nvim/.config/nvim/init.lua` becomes `~/.config/nvim/init.lua`, and `bash/dot-profile` becomes `~/.profile`. `ssh` is stowed only by `make ssh`, never by `make all`.
+**Stow package convention:** Every top-level directory except `docs`, `homebrew`, `linux`, and `reference-cards` is a stow package (ai, bash, zsh, git, nvim, emacs, ghostty, keyboard, tmux, starship, lazygit, yazi, ssh). Files mirror their target path under `$HOME`. For example, `nvim/.config/nvim/init.lua` becomes `~/.config/nvim/init.lua`, and `bash/dot-profile` becomes `~/.profile`. `ssh` is stowed only by `make ssh`, never by `make all`.
 
 **Shell layering:**
 - `bash/dot-profile` — shared login environment (PATH, Homebrew, Rust, NVM, Java). Sourced by both `.zprofile` and `.bash_profile`.
