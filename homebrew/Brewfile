@@ -120,7 +120,6 @@ cask "iterm2"
 cask "panoply"
 cask "paraview"
 cask "pgadmin4"
-cask "qgis"
 cask "quarto"
 cask "rectangle"
 cask "temurin@21"
@@ -130,4 +129,3 @@ cask "zotero"
 
 # uv tools
 uv "ipython"
-uv "visidata", with: ["h5py", "numpy", "pyarrow"]
