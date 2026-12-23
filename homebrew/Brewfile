@@ -124,8 +124,20 @@ cask "quarto"
 cask "rectangle"
 cask "temurin@21"
 cask "virtualbox"
+cask "visual-studio-code"  # also puts `code` on PATH; settings via `make vscode`
 cask "yubico-authenticator"
 cask "zotero"
+
+# VS Code extensions. `make brew-sync` offers to uninstall any not listed here.
+vscode "anthropic.claude-code"
+vscode "asvetliakov.vscode-neovim"
+vscode "charliermarsh.ruff"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"  # bundled with ms-python.python, so it must be listed
+vscode "ms-vscode-remote.remote-containers"
+vscode "randomfractalsinc.geo-data-viewer"
 
 # uv tools
 uv "ipython"

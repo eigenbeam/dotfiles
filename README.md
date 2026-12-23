@@ -34,7 +34,7 @@ Only needed if not using `make bootstrap`:
 
 ## What's Included
 
-All packages stow to `$HOME`.
+All packages stow to `$HOME`, except `vscode`, which stows to VS Code's per-OS user directory.
 
 | Package    | What it sets up                                                       |
 |------------|-----------------------------------------------------------------------|
@@ -50,6 +50,7 @@ All packages stow to `$HOME`.
 | `starship` | `~/.config/starship.toml` prompt config                               |
 | `lazygit`  | `~/.config/lazygit/config.yml` (ANSI theme, follows the terminal)     |
 | `yazi`     | `~/.config/yazi/` (ANSI overlay on its light/dark preset, behavior)   |
+| `vscode`   | VS Code `settings.json`: Zenwritten Light, no theme extension (`make vscode`; extensions are in the `Brewfile`) |
 | `ssh`      | `~/.ssh/config` (connection multiplexing, keepalive)                  |
 
 Not stowed:
@@ -64,7 +65,7 @@ Not stowed:
 
 | Target                | Description                                                   |
 |-----------------------|---------------------------------------------------------------|
-| `make` / `make all`   | Restow all packages, dropping links to deleted files (runs `make keyboard` on macOS) |
+| `make` / `make all`   | Restow all packages, dropping links to deleted files (runs `make vscode`, and `make keyboard` on macOS) |
 | `make bootstrap`      | Full setup from scratch (Homebrew + Stow + all + homebrew + tools) |
 | `make uninstall`      | Remove all stow symlinks                                      |
 | `make doctor`         | Verify symlinks (and flag broken ones), tools, configs, shell, and the editor toolchains |
@@ -75,6 +76,7 @@ Not stowed:
 | `make debug-adapters` | Download the Java and JS debug adapters (Emacs dape, nvim-dap) |
 | `make ssh`            | Deploy SSH config (manual — not in `make all`)                |
 | `make keyboard`       | Stow and load the key-remap launch agent (macOS only)         |
+| `make vscode`         | Link VS Code settings; on macOS, make held keys repeat        |
 | `make lint`           | Shellcheck bash; paren-check elisp; stylua + syntax-check the nvim Lua |
 | `make fonts`          | Install CommitMono Nerd Font (Linux: downloads from GitHub, macOS: use cask) |
 | `make linux-packages` | Install desktop apps via apt (requires sudo)                  |
@@ -121,3 +123,7 @@ $ make sync         # git pull + brew bundle cleanup + brew bundle install + re-
 Cleanup runs before install, so packages dropped from the Brewfile are
 removed (after a y/n prompt) before their replacements install. Declining
 the prompt stops the sync.
+
+VS Code extensions are `vscode` lines in the Brewfile, so cleanup also offers
+to uninstall any extension not listed there. Add the ones you want to keep,
+and leave VS Code's Settings Sync off so there is one source of truth.

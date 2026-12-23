@@ -1,4 +1,4 @@
-.PHONY: all check bootstrap homebrew brew-sync brewfile uninstall lint tex keyboard cards tools debug-adapters ssh sync fonts linux-packages ssm-plugin doctor
+.PHONY: all check bootstrap homebrew brew-sync brewfile uninstall lint tex keyboard vscode cards tools debug-adapters ssh sync fonts linux-packages ssm-plugin doctor
 
 # `check` is defined first below; without this, bare `make` would run only
 # `check` instead of stowing anything.
@@ -15,6 +15,14 @@ DEBUG_ADAPTERS := $(HOME)/.local/share/debug-adapters
 # directories. make doctor scans them for links into this repo that no
 # longer resolve.
 LINK_ROOTS := .claude .config .emacs.d .local .ssh Library/LaunchAgents
+
+# VS Code's user settings directory. The macOS path has a space in it, so it
+# cannot go in LINK_ROOTS; make doctor checks the link by name.
+ifeq ($(UNAME),Darwin)
+VSCODE_USER := $(HOME)/Library/Application Support/Code/User
+else
+VSCODE_USER := $(HOME)/.config/Code/User
+endif
 REPO_REL := $(patsubst $(HOME)/%,%,$(CURDIR))
 
 check:
@@ -47,10 +55,12 @@ all: check
 	stow --dotfiles --no-folding -R -t $(HOME) yazi
 	stow --dotfiles --no-folding -R -t $(HOME) zsh
 	@$(MAKE) keyboard
+	@$(MAKE) vscode
 	@echo "✓ Dotfiles installed successfully"
 
 uninstall:
 	stow --dotfiles --no-folding -D -t $(HOME) ai bash emacs ghostty git lazygit nvim starship tmux yazi zsh
+	@if [ -d "$(VSCODE_USER)" ]; then stow -D -t "$(VSCODE_USER)" vscode; fi
 ifeq ($(UNAME),Darwin)
 	@launchctl bootout gui/$$(id -u)/com.local.KeyRemapping 2>/dev/null || true
 	@hidutil property --set '{"UserKeyMapping":[]}' >/dev/null 2>&1 || true
@@ -171,6 +181,16 @@ else
 	@echo "Skipped: macOS-only target"
 endif
 
+# The target differs by OS, so this is stowed apart from the $(HOME) packages.
+# Press-and-hold off lets a held j/k repeat in vscode-neovim.
+vscode: check
+	@mkdir -p "$(VSCODE_USER)"
+	stow --no-folding -R -t "$(VSCODE_USER)" vscode
+ifeq ($(UNAME),Darwin)
+	defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false
+endif
+	@echo "✓ VS Code settings linked"
+
 doctor:
 	@pass=0; fail=0; warn=0; \
 	ok()  { pass=$$((pass + 1)); printf '  \033[32m✓\033[0m %s\n' "$$1"; }; \
@@ -202,6 +222,7 @@ doctor:
 	link_ok "$(HOME)/.claude/CLAUDE.md"            && ok "claude/CLAUDE.md"     || nok "claude/CLAUDE.md"; \
 	link_ok "$(HOME)/.local/bin/tmux-sessionizer" && ok "tmux-sessionizer"     || nok "tmux-sessionizer"; \
 	link_ok "$(HOME)/.local/bin/edl"              && ok "edl"                  || nok "edl"; \
+	link_ok "$(VSCODE_USER)/settings.json"         && ok "vscode/settings.json" || nok "vscode/settings.json (run make vscode)"; \
 	if [ "$$(uname)" = "Darwin" ]; then \
 		link_ok "$(HOME)/Library/LaunchAgents/com.local.KeyRemapping.plist" \
 			&& ok "keyboard remap plist" || nok "keyboard remap plist"; \
@@ -250,6 +271,7 @@ doctor:
 	for cmd in node npm uv python3 aws terraform; do \
 		has "$$cmd" && ok "$$cmd" || wrn "$$cmd not found"; \
 	done; \
+	has code                      && ok "code"                       || wrn "code (run make homebrew)"; \
 	has prettier                  && ok "prettier"                   || wrn "prettier (run make tools)"; \
 	has ipython                   && ok "ipython"                    || wrn "ipython (run make tools)"; \
 	has session-manager-plugin    && ok "session-manager-plugin"     || wrn "session-manager-plugin (run make ssm-plugin)"; \
